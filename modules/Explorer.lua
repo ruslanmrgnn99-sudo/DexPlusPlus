@@ -908,9 +908,6 @@ local function main()
 		if env.setclipboard then context:AddRegistered("COPY_PATH") end
 		context:AddRegistered("INSERT_OBJECT")
 		context:AddRegistered("SAVE_INST")
-		-- context:AddRegistered("CALL_FUNCTION")
-		-- context:AddRegistered("VIEW_CONNECTIONS")
-		-- context:AddRegistered("GET_REFERENCES")
 		context:AddRegistered("COPY_API_PAGE")
 
 		context:QueueDivider()
@@ -930,7 +927,6 @@ local function main()
 		if presentClasses["ClickDetector"] then context:AddRegistered("FIRE_CLICKDETECTOR", fireclickdetector == nil) end
 		if presentClasses["ProximityPrompt"] then context:AddRegistered("FIRE_PROXIMITYPROMPT", fireproximityprompt == nil) end
 		
-		
 		if presentClasses["RemoteEvent"] then context:AddRegistered("BLOCK_REMOTE", env.hookfunction == nil) end
 		if presentClasses["RemoteEvent"] then context:AddRegistered("UNBLOCK_REMOTE", env.hookfunction == nil) end
 		
@@ -940,16 +936,13 @@ local function main()
 		if presentClasses["UnreliableRemoteEvent"] then context:AddRegistered("BLOCK_REMOTE", env.hookfunction == nil) end
 		if presentClasses["UnreliableRemoteEvent"] then context:AddRegistered("UNBLOCK_REMOTE", env.hookfunction == nil) end
 		
-		
 		if presentClasses["BindableEvent"] then context:AddRegistered("BLOCK_REMOTE", env.hookfunction == nil) end
 		if presentClasses["BindableEvent"] then context:AddRegistered("UNBLOCK_REMOTE", env.hookfunction == nil) end
 		
 		if presentClasses["BindableFunction"] then context:AddRegistered("BLOCK_REMOTE", env.hookfunction == nil) end
 		if presentClasses["BindableFunction"] then context:AddRegistered("UNBLOCK_REMOTE", env.hookfunction == nil) end
-		
-		
-		
-		if presentClasses["Player"] then context:AddRegistered("SELECT_CHARACTER")context:AddRegistered("VIEW_PLAYER") end
+
+		if presentClasses["Player"] then context:AddRegistered("SELECT_CHARACTER") context:AddRegistered("VIEW_PLAYER") end
 		if presentClasses["Players"] then
 			context:AddRegistered("SELECT_LOCAL_PLAYER")
 			context:AddRegistered("SELECT_ALL_CHARACTERS")
@@ -960,7 +953,6 @@ local function main()
 			context:AddRegistered("DUMP_FUNCTIONS", not presentClasses.isViableDecompileScript or env.getupvalues == nil or env.getconstants == nil)
 			context:AddRegistered("SAVE_SCRIPT", not presentClasses.isViableDecompileScript or not env.isdecompile or env.writefile == nil)
 			context:AddRegistered("SAVE_BYTECODE", not presentClasses.isViableDecompileScript or env.getscriptbytecode == nil or env.writefile == nil)
-
 		end
 
 		if sMap[nilNode] then
@@ -1071,6 +1063,7 @@ local function main()
 			end
 			selection:Clear()
 		end})
+
 		context:Register("RENAME",{Name = "Rename", IconMap = Explorer.MiscIcons, Icon = "Rename", DisabledIcon = "Rename_Disabled", Shortcut = "F2", OnClick = function()
 			local sList = selection.List
 			if sList[1] then
@@ -1228,7 +1221,6 @@ local function main()
 			end
 		end})
 
-		local OldAnimation
 		context:Register("LOAD_ANIMATION",{Name = "Load Animation", IconMap = Explorer.MiscIcons, Icon = "Play", OnClick = function()
 			local sList = selection.List
 
@@ -1321,7 +1313,6 @@ local function main()
 			end
 		end})
 
-		-- this code is very bad but im lazy and it works so cope
 		local clth = function(str)
 			if str:sub(1, 28) == "game:GetService(\"Workspace\")" then str = str:gsub("game:GetService%(\"Workspace\"%)", "workspace", 1) end
 			if str:sub(1, 27 + #plr.Name) == "game:GetService(\"Players\")." .. plr.Name then str = str:gsub("game:GetService%(\"Players\"%)." .. plr.Name, "game:GetService(\"Players\").LocalPlayer", 1) end
@@ -1353,14 +1344,6 @@ local function main()
 			Explorer.InsertObjectContext:Show(x,y)
 		end})
 
-		--[[context:Register("CALL_FUNCTION",{Name = "Call Function", IconMap = Explorer.ClassIcons, Icon = 66, OnClick = function()
-
-		end})
-
-		context:Register("GET_REFERENCES",{Name = "Get Lua References", IconMap = Explorer.ClassIcons, Icon = 34, OnClick = function()
-
-		end})]]
-
 		context:Register("SAVE_INST",{Name = "Save to File", IconMap = Explorer.MiscIcons, Icon = "Save", OnClick = function()
 			local sList = selection.List
 			if #sList == 1 then
@@ -1372,8 +1355,6 @@ local function main()
 				end)
 			elseif #sList > 1 then
 				for i = 1,#sList do
-					-- sList[i].Obj.Name.." ("..sList[1].Obj.ClassName..")"
-					-- "Place_"..game.PlaceId.."_"..sList[1].Obj.ClassName.."_"..sList[i].Obj.Name.."_"..os.time()
 					Lib.SaveAsPrompt("Place_"..game.PlaceId.."_"..sList[i].Obj.ClassName.."_"..sList[i].Obj.Name.."_"..os.time(), function(filename)
 						env.saveinstance(sList[i].Obj, filename, {
 							Decompile = true,
@@ -1386,9 +1367,6 @@ local function main()
 			end
 		end})
 
-        --[[context:Register("VIEW_CONNECTIONS",{Name = "View Connections", OnClick = function()
-            
-        end})]]
 		local ClassFire = {
 			RemoteEvent = "FireServer",
 			RemoteFunction = "InvokeServer",
@@ -1413,7 +1391,6 @@ local function main()
 					if Settings.RemoteBlockWriteAttribute then
 						obj:SetAttribute("IsBlocked", true)
 					end
-					--print("blocking ",functionToHook)
 				end
 			end
 		end})
@@ -1427,7 +1404,6 @@ local function main()
 					if Settings.RemoteBlockWriteAttribute then
 						list.Obj:SetAttribute("IsBlocked", false)
 					end
-					--print("unblocking ",functionToHook)
 				end
 			end
 		end})
@@ -1496,18 +1472,12 @@ local function main()
 			for _, v in ipairs(selection.List) do if v.Obj and v.Obj:IsA("ProximityPrompt") then fireproximityprompt(v.Obj) end end
 		end})
 
-		context:Register("VIEW_SCRIPT",{Name = "View Script", IconMap = Explorer.MiscIcons, Icon = "ViewScript", DisabledIcon = "Empty", OnClick = function()
-			local scr = selection.List[1] and selection.List[1].Obj
-			if scr then ScriptViewer.ViewScript(scr) end
-		end})
-
 		context:Register("SAVE_SCRIPT",{Name = "Save Script", IconMap = Explorer.MiscIcons, Icon = "Save", DisabledIcon = "Empty", OnClick = function()
 			for _, v in next, selection.List do
 				if v.Obj:IsA("LuaSourceContainer") and env.isViableDecompileScript(v.Obj) then
 					local success, source = pcall(env.decompile, v.Obj)
 					if not success or not source then source = ("-- DEX - %s failed to decompile %s"):format(env.executor, v.Obj.ClassName) end
 					local fileName = ("%s_%s_%i_Source.txt"):format(env.parsefile(v.Obj.Name), v.Obj.ClassName, game.PlaceId)
-					--env.writefile(fileName, source)
 					Lib.SaveAsPrompt(fileName, source)
 					
 					task.wait(0.2)
@@ -1521,7 +1491,6 @@ local function main()
 					local success, bytecode = pcall(env.getscriptbytecode, v.Obj)
 					if success and type(bytecode) == "string" then
 						local fileName = ("%s_%s_%i_Bytecode.txt"):format(env.parsefile(v.Obj.Name), v.Obj.ClassName, game.PlaceId)
-						--env.writefile(fileName, bytecode)
 						Lib.SaveAsPrompt(fileName, bytecode)
 						task.wait(0.2)
 					end
@@ -1625,18 +1594,11 @@ local function main()
 		local nilInsts = env.getnilinstances()
 		local game = game
 		local getDescs = game.GetDescendants
-		--local newNilMap = {}
-		--local newNilRoots = {}
-		--local nilRoots = Explorer.NilRoots
-		--local connect = game.DescendantAdded.Connect
-		--local disconnect
-		--if not nilRoots then nilRoots = {} Explorer.NilRoots = nilRoots end
 
 		for i = 1,#nilInsts do
 			local obj = nilInsts[i]
 			if obj ~= game then
 				nilMap[obj] = true
-				--newNilRoots[obj] = true
 
 				local descs = getDescs(obj)
 				for j = 1,#descs do
@@ -1645,44 +1607,11 @@ local function main()
 			end
 		end
 
-		-- Remove unmapped nil nodes
-		--[[for i = 1,#nilNode do
-			local node = nilNode[i]
-			if not newNilMap[node.Obj] then
-				nilMap[node.Obj] = nil
-				coroutine.wrap(removeObject)(node)
-			end
-		end]]
-
-		--nilMap = newNilMap
-
 		for i = 1,#nilInsts do
 			local obj = nilInsts[i]
 			local node = nodes[obj]
 			if not node then coroutine.wrap(addObject)(obj) end
 		end
-
-		--[[
-		-- Remove old root connections
-		for obj in next,nilRoots do
-			if not newNilRoots[obj] then
-				if not disconnect then disconnect = obj[1].Disconnect end
-				disconnect(obj[1])
-				disconnect(obj[2])
-			end
-		end
-		
-		for obj in next,newNilRoots do
-			if not nilRoots[obj] then
-				nilRoots[obj] = {
-					connect(obj.DescendantAdded,addObject),
-					connect(obj.DescendantRemoving,removeObject)
-				}
-			end
-		end]]
-
-		--nilMap = newNilMap
-		--Explorer.NilRoots = newNilRoots
 
 		Explorer.Update()
 		Explorer.Refresh()
@@ -1830,10 +1759,7 @@ local function main()
 		Explorer.InsertObjectContext = context
 	end
 	
-	--[[
-		Headers, Setups, Predicate, ObjectDefs
-	]]
-	Explorer.SearchFilters = { -- TODO: Use data table (so we can disable some if funcs don't exist)
+	Explorer.SearchFilters = {
 		Comparison = {
 			["isa"] = function(argString)
 				local lower = string.lower
@@ -1936,7 +1862,6 @@ local function main()
 			["||"] = " or ",
 			["&&"] = " and "
 		}
-		local filterCount = 0
 		local compFilters = Explorer.SearchFilters.Comparison
 		local specFilters = Explorer.SearchFilters.Specific
 		local init = 1
@@ -1969,8 +1894,6 @@ local function main()
 
 		local found = {}
 		local foundData = {}
-		local find = string.find
-		local sub = string.sub
 
 		local function findAll(str,pattern)
 			local count = #found+1
@@ -1986,7 +1909,7 @@ local function main()
 				x,y,extra = find(str,pattern,init,true)
 			end
 		end
-		local start = tick()
+
 		findAll(formatQuery,'&&')
 		findAll(formatQuery,"||")
 		findAll(formatQuery,"(")
@@ -2006,7 +1929,7 @@ local function main()
 			local nextData = foundData[nextInd] or {1}
 			local op = ops[nextData[2]]
 			local term = sub(query,init,nextInd-1)
-			term = match(term,"^%s*(.-)%s*$") or "" -- Trim
+			term = match(term,"^%s*(.-)%s*$") or ""
 
 			if #term > 0 then
 				if sub(term,1,1) == "!" then
@@ -2054,7 +1977,7 @@ local function main()
 
 			if op then
 				finalPredicate = finalPredicate..op
-				if op == "(" and (#term > 0 or lastOp == ")") then -- Handle bracket glitch
+				if op == "(" and (#term > 0 or lastOp == ")") then
 					return
 				else
 					lastOp = op
@@ -2160,16 +2083,14 @@ return search]==]
 			end
 
 			if Main.Elevated then
-				local start = tick()
 				searchFunc,specFilters = Explorer.BuildSearchFunc(query)
-				--print("BUILD SEARCH",tick()-start)
 			else
 				searchFunc = defaultSearch
 			end
 
 			if specFilters then
 				table.clear(specResults)
-				for i = 1,#specFilters do -- Specific search filers that returns list of matches
+				for i = 1,#specFilters do
 					local resMap = {}
 					specResults[i] = resMap
 					local objs = specFilters[i]()
@@ -2183,10 +2104,8 @@ return search]==]
 			end
 
 			if searchFunc then
-				local start = tick()
 				searchFunc(nodes[game])
 				searchFunc(nilNode)
-				--warn(tick()-start)
 			end
 		end
 
@@ -2227,8 +2146,6 @@ return search]==]
 			if not ind then return end
 			local node = tree[ind + Explorer.Index]
 			if not node then return end
-
-			local entry = listEntries[ind]
 
 			if button == 1 then
 				if combo == 2 then
@@ -2396,7 +2313,6 @@ return search]==]
 		end
 		holder:ClearAllChildren()
 
-		-- Updates theme
 		for i,v in pairs(Explorer.SelectionVisualGui:GetChildren()) do
 			v.BackgroundColor3 = Color3.fromRGB(0, 170, 255)
 		end
@@ -2446,7 +2362,6 @@ return search]==]
 			iconData = Lib.IconMap.getIconDataFromName(Settings.ClassIcon)
 			
 			Explorer.ClassIcons = Lib.IconMap.new("rbxassetid://"..tostring(iconData.MapId), iconData.IconSize * iconData.Witdh, iconData.IconSize * iconData.Height,iconData.IconSize,iconData.IconSize)
-			-- move every value dict 1 behind because SetDict starts at 0 not 1 lol
 			local fixed = {}
 			for i,v in pairs(iconData.Icons) do
 				fixed[i] = v - 1
@@ -2480,7 +2395,7 @@ return search]==]
 		local explorerItems = create({
 			{1,"Folder",{Name="ExplorerItems",}},
 			{2,"Frame",{BackgroundColor3=Color3.new(0.20392157137394,0.20392157137394,0.20392157137394),BorderSizePixel=0,Name="ToolBar",Parent={1},Size=UDim2.new(1,0,0,22),}},
-			{3,"Frame",{BackgroundColor3=Color3.new(0.14901961386204,0.14901961386204,0.14901961386204),BorderColor3=Color3.new(0.1176470592618,0.1176470592618,0.1176470592618),BorderSizePixel=0,Name="SearchFrame",Parent={2},Position=UDim2.new(0,3,0,1),Size=UDim2.new(1,-6,0,18),}},
+			{3,"Frame",{BackgroundColor3=Color3.new(0.14901961386204,0.14901961386204,0.14901961386204),BorderColor3=Color3.new(0.1176470592618,0.1176470592618,0.1176470592618),BorderSizePixel=0,Name="SearchFrame",Parent={2},Position=UDim2.new(0,3,0,1),Size=UDim2.new(1,-30,0,18),}},
 			{4,"TextBox",{BackgroundColor3=Color3.new(1,1,1),BackgroundTransparency=1,ClearTextOnFocus=false,Font=3,Name="SearchBox",Parent={3},PlaceholderColor3=Color3.new(0.39215689897537,0.39215689897537,0.39215689897537),PlaceholderText="Search workspace",Position=UDim2.new(0,4,0,0),Size=UDim2.new(1,-24,0,18),Text="",TextColor3=Color3.new(1,1,1),TextSize=14,TextXAlignment=0,}},
 			{5,"UICorner",{CornerRadius=UDim.new(0,2),Parent={3},}},
 			{6,"UIStroke",{Thickness=1.4,Parent={3},Color=Color3.fromRGB(42,42,42)}},
@@ -2495,8 +2410,66 @@ return search]==]
 		toolBar = explorerItems.ToolBar
 		treeFrame = explorerItems.List
 
+		local savePlaceBtn = create({
+			{1, "TextButton", {
+				AutoButtonColor = true,
+				BackgroundColor3 = Color3.fromRGB(38, 38, 38),
+				BorderSizePixel = 0,
+				Font = 3,
+				Name = "SavePlace",
+				Parent = toolBar,
+				Position = UDim2.new(1, -22, 0, 1),
+				Size = UDim2.new(0, 18, 0, 18),
+				Text = "S",
+				TextColor3 = Color3.fromRGB(220, 220, 220),
+				TextSize = 13,
+			}},
+			{2, "UICorner", {
+				CornerRadius = UDim.new(0, 2),
+				Parent = {1},
+			}},
+			{3, "UIStroke", {
+				Thickness = 1,
+				Color = Color3.fromRGB(60, 60, 60),
+				Parent = {1},
+			}},
+		})
+
+		savePlaceBtn.MouseButton1Click:Connect(function()
+			if not env.saveinstance then
+				warn("Функция saveinstance недоступна в этом окружении")
+				return
+			end
+
+			local defaultName = ("Place_%d_%s.rbxl"):format(game.PlaceId, os.date("%Y%m%d_%H%M%S"))
+			local function doSave(filename)
+				local name = tostring(filename or defaultName)
+				if not name:match("%.rbxlx?$") then
+					name = name .. ".rbxl"
+				end
+
+				local ok, err = pcall(function()
+					env.saveinstance(game, name, {
+						Decompile = true,
+						RemovePlayerCharacters = false,
+					})
+				end)
+
+				if not ok then
+					warn("Ошибка сохранения: " .. tostring(err))
+				end
+			end
+
+			if Lib.SaveAsPrompt then
+				Lib.SaveAsPrompt(defaultName, doSave)
+			else
+				doSave(defaultName)
+			end
+		end)
+
 		Explorer.GuiElems.ToolBar = toolBar
 		Explorer.GuiElems.TreeFrame = treeFrame
+		Explorer.GuiElems.SavePlaceButton = savePlaceBtn
 
 		scrollV = Lib.ScrollBar.new()		
 		scrollV.WheelIncrement = 3
@@ -2527,13 +2500,11 @@ return search]==]
 		scrollV.Gui.Parent = window.GuiElems.Content
 		scrollH.Gui.Parent = window.GuiElems.Content
 
-		-- Init stuff that requires the window
 		Explorer.InitRenameBox()
 		Explorer.InitSearch()
 		Explorer.InitDelCleaner()
 		selection.Changed:Connect(Explorer.UpdateSelectionVisuals)
 
-		-- Window events
 		window.GuiElems.Main:GetPropertyChangedSignal("AbsoluteSize"):Connect(function()
 			if Explorer.Active then
 				Explorer.UpdateView()
@@ -2555,14 +2526,11 @@ return search]==]
 		window.OnDeactivate:Connect(function() Explorer.Active = false end)
 		window.OnMinimize:Connect(function() Explorer.Active = false end)
 
-		-- Settings
 		autoUpdateSearch = Settings.Explorer.AutoUpdateSearch
 
-		-- Fill in nodes
 		nodes[game] = {Obj = game}
 		expanded[nodes[game]] = true
 
-		-- Nil Instances
 		if env.getnilinstances then
 			nodes[nilNode.Obj] = nilNode
 		end
