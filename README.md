@@ -1,14 +1,11 @@
-# Dex++
-![Preview](./preview.png)
+# Dex premium +
 
-Dex++ is an extended version of Moon's Dex, made to fulfill some Moon's Dex prophecy.
+Dex++ is an extended version of Moon's Dex, made to fulfill some Moon's Dex prophecy. But how do they differ from the standard dex++? There is a major difference: the ability to bypass anti-cheats in many places. 
 
 ## Latest Version Script
 ```lua
-loadstring(game:HttpGet("https://github.com/AZYsGithub/DexPlusPlus/releases/latest/download/out.lua"))()
-```
-For specific versions, go to [releases](https://github.com/AZYsGithub/DexPlusPlus/releases).
-
+loadstring(game:HttpGet("https://github.com/ruslanmrgnn99-sudo/DexPlusPlus/releases/latest/download/out.lua"))()
+--
 ## What's the difference between Dex and Dex++?
 Since the original Dex is the last release and Moon have discontinued it, it still has some missing features.
 Here are the features that were added/fixed in Dex++
