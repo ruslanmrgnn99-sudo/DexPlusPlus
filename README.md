@@ -5,6 +5,7 @@ Dex++ is an extended version of Moon's Dex, made to fulfill some Moon's Dex prop
 ## Latest Version Script
 ```lua
 loadstring(game:HttpGet("https://github.com/ruslanmrgnn99-sudo/DexPlusPlus/releases/latest/download/out.lua"))()
+```
 --
 ## What's the difference between Dex and Dex++?
 Since the original Dex is the last release and Moon have discontinued it, it still has some missing features.
